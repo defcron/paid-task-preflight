@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2c">
+  <meta name="description" content="Check the public GitHub status and evidence links for a software bounty before you spend time on it.">
+  <title>Paid Task Preflight</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Paid Task Preflight home"><span class="brand-mark">P</span> Paid Task Preflight</a>
+    <a class="nav-link" href="#manual-review">Manual evidence review <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> Free, private, browser based</div>
+      <h1>Check the evidence<br><em>before you start.</em></h1>
+      <p class="hero-copy">A bounty that says “open” may still be stale, assigned, or missing a clear payment path. Fetch the public GitHub issue, collect the terms that matter, and make a shareable preflight note.</p>
+      <a class="primary-link" href="#preflight">Run a preflight <span aria-hidden="true">↓</span></a>
+      <div class="hero-note"><span>01</span> No sign in <i>·</i> <span>02</span> No data upload <i>·</i> <span>03</span> No payment claim without evidence</div>
+    </section>
+
+    <section class="tool card" id="preflight" aria-labelledby="tool-title">
+      <div class="section-head">
+        <div><div class="eyebrow">Bounty snapshot</div><h2 id="tool-title">Build a preflight note</h2></div>
+        <span class="local-badge">Runs in your browser</span>
+      </div>
+      <form id="preflight-form">
+        <label for="issue-url">Public GitHub issue URL <span class="required">Required</span></label>
+        <div class="fetch-row"><input id="issue-url" name="issue-url" type="url" placeholder="https://github.com/owner/repo/issues/123" required autocomplete="url"><button class="secondary-button" id="fetch-issue" type="button">Fetch issue</button></div>
+        <p class="field-hint">Only a public GitHub issue is fetched. The issue contents stay in this tab.</p>
+        <div id="issue-status" class="issue-status" role="status" aria-live="polite"></div>
+        <div class="issue-card" id="issue-card" hidden></div>
+        <div class="form-grid">
+          <div><label for="reward">Advertised reward</label><input id="reward" name="reward" placeholder="e.g. US$250 or 200 USDC"></div>
+          <div><label for="deadline">Deadline or review window</label><input id="deadline" name="deadline" placeholder="e.g. 20 Dec 2026; rolling"></div>
+        </div>
+        <label for="funding-url">Primary funding or payout evidence URL</label>
+        <input id="funding-url" name="funding-url" type="url" placeholder="Official escrow, platform bounty, or transaction record">
+        <label for="acceptance-url">Acceptance criteria or claim instructions URL</label>
+        <input id="acceptance-url" name="acceptance-url" type="url" placeholder="Official task spec, repository docs, or bounty rules">
+        <label for="notes">Open questions</label>
+        <textarea id="notes" name="notes" rows="3" placeholder="Who approves? Is the reward funded? Is the task reserved? What is still unknown?"></textarea>
+        <button class="primary-button" type="submit">Create preflight note</button>
+      </form>
+      <div class="result" id="result" hidden>
+        <div class="result-head"><h3>Your note</h3><div class="result-actions"><button class="secondary-button" id="copy-note" type="button">Copy Markdown</button><button class="text-button" id="download-note" type="button">Download</button></div></div>
+        <div class="result-summary" id="result-summary"></div>
+        <pre id="result-note"></pre>
+        <p class="disclaimer">This is an evidence checklist, not an escrow audit or payment guarantee. Confirm funding and terms with the payer or platform before doing the work.</p>
+      </div>
+    </section>
+
+    <section class="how section-wrap">
+      <div class="eyebrow">A small check before a large commitment</div>
+      <h2>Separate what the listing says<br>from what the evidence proves.</h2>
+      <div class="steps">
+        <article><span>01</span><h3>Read live issue state</h3><p>Pull the issue title, owner, current state, assignees, labels and latest update from GitHub.</p></article>
+        <article><span>02</span><h3>Record the money path</h3><p>Link to the official funding source and the actual acceptance terms. The tool marks missing evidence plainly.</p></article>
+        <article><span>03</span><h3>Keep a decision trail</h3><p>Copy or download a compact note for your own records or a teammate's review.</p></article>
+      </div>
+      <div class="callout"><strong>What this tool will not do:</strong> infer escrow from a label, submit work, sign a wallet transaction, or claim a bounty is guaranteed.</div>
+    </section>
+
+    <section class="manual-review section-wrap" id="manual-review">
+      <div class="price-card">
+        <div class="price-copy"><div class="eyebrow">For one specific bounty</div><h2>Want a human to check the evidence?</h2><p>Get a focused review of the official task, payment path, current issue state, claim process and acceptance rules. You receive a short proceed / hold report with links to the supporting evidence.</p><ul><li>One bounty or paid issue</li><li>Source-linked findings and unresolved questions</li><li>Delivered by email after scope and timing are agreed</li></ul></div>
+        <div class="price-box"><span class="price-label">Fixed price</span><strong>C$150</strong><span class="price-caption">one task preflight</span><a class="primary-button email-button" href="mailto:jeremy@jeremycarter.ca?subject=Paid%20task%20preflight%20review">Request a review</a><p>Interac e-Transfer accepted at <a href="mailto:jeremy@jeremycarter.ca">jeremy@jeremycarter.ca</a>. USDC on Base can be arranged by email.</p></div>
+      </div>
+      <p class="scope-note">Send a public task link and its funding / acceptance links. No credentials, private logs or confidential materials are needed for this review. Payment and turnaround are confirmed by email before work begins.</p>
+    </section>
+  </main>
+  <footer><span>Paid Task Preflight</span><span>Built for evidence-first open-source work</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
